@@ -1,0 +1,42 @@
+name: "thin-edge.io"
+description: "thin-edge.io under home assistant"
+version: "1.0.1"
+slug: "thin-edge.io"
+url: https://thin-edge.io
+init: false
+
+# auth_api: true
+# hassio_api: true
+# hassio_role: backup
+# hassio_role: backup
+# homeassistant_api: true
+
+# new
+homeassistant_api: true
+hassio_api: true
+hassio_role: manager
+auth_api: true
+
+map:
+  - addons
+
+services:
+  - mqtt:need
+
+arch:
+  - aarch64
+  - amd64
+  - armhf
+  - armv7
+  - i386
+ports:
+  8000/tcp: 8000
+  8001/tcp: 8001
+options:
+  c8y.url: "thin-edge-io.eu-latest.cumulocity.com"
+  device.id: "tedge"
+  ca: c8y
+schema:
+  c8y.url: str
+  device.id: str
+  ca: str
